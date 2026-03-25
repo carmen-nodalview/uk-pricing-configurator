@@ -1,0 +1,11 @@
+.env
+*.pyc
+__pycache__/
+.DS_Store
+node_modules/
+serve.py
+*.zip
+*.tar.gz
+*.db
+*.sqlite
+.claude/
