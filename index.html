@@ -31,16 +31,6 @@
       margin: 0 auto;
       padding: 28px 32px 0;
     }
-    .back-link {
-      font-size: 14px;
-      color: #3965ff;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      margin-bottom: 8px;
-      font-weight: 600;
-    }
-    .back-link:hover { text-decoration: none; opacity: .8; }
     .config-header h1 {
       font-size: 32px;
       font-weight: 700;
@@ -288,12 +278,6 @@
       text-decoration: line-through;
       margin-left: 10px; font-weight: 500;
     }
-    .free-credits-link {
-      display: inline-flex; align-items: center; gap: 4px;
-      color: #3965ff; font-size: 14px; font-weight: 700;
-      margin-top: 10px; cursor: pointer;
-      text-transform: uppercase; letter-spacing: .3px;
-    }
     .summary-divider { height: 1px; background: #e2e8f0; margin: 20px 0; }
     .summary-section-title { font-size: 16px; font-weight: 700; margin-bottom: 16px; color: #1b2559; }
     .users-selector {
@@ -340,16 +324,6 @@
     }
     .cta-button:hover { background: #2b50d9; }
     .help-text { text-align: center; font-size: 13px; color: #a3aed0; margin-top: 14px; font-style: italic; }
-    .trial-button {
-      display: block; width: 100%; padding: 14px;
-      background: #fff; color: #1b2559;
-      border: 1.5px solid #e2e8f0; border-radius: 14px;
-      font-size: 15px; font-weight: 700;
-      cursor: pointer; text-align: center; margin-top: 10px;
-      font-family: 'Poppins', sans-serif;
-      transition: border-color .2s;
-    }
-    .trial-button:hover { border-color: #3965ff; }
 
     /* ── Features Section ── */
     .features-section {
@@ -426,7 +400,6 @@
 
 <!-- ══════════════ CONFIGURATOR ══════════════ -->
 <div class="config-header">
-  <a href="#" class="back-link">&lsaquo; Back to pricing</a>
   <div class="header-row">
     <h1>Personalise your plan</h1>
     <div class="billing-toggle">
@@ -458,7 +431,6 @@
         <span class="period">/ month</span>
       </div>
       <div class="price-exvat">Excl. vat</div>
-      <div class="free-credits-link">+ 35 FREE CREDITS &rsaquo;</div>
     </div>
     <div class="summary-divider"></div>
     <div class="summary-section-title">Included</div>
@@ -479,9 +451,8 @@
       <div class="credits-row"><span class="cr-label">Floor plan</span><span class="cr-value">25 credits</span></div>
       <div class="credits-row"><span class="cr-label">Home Staging</span><span class="cr-value">5 credits</span></div>
     </div>
-    <button class="cta-button">Get started</button>
-    <div class="help-text">Not sure which plan is right for you?</div>
-    <button class="trial-button">Try Nodalview free for 2 weeks</button>
+    <button class="cta-button" onclick="saveAndShare()">Save and share this pricing</button>
+    <div class="help-text" id="share-feedback" style="min-height:20px;"></div>
   </div>
 </div>
 
@@ -526,7 +497,7 @@
   </div>
   <h3>Still have questions?</h3>
   <p>Talk to one of our experts.</p>
-  <a href="#" class="contact-btn">Contact us</a>
+  <a href="mailto:info@nodalview.com" class="contact-btn">Contact us</a>
 </div>
 
 <script>
@@ -709,7 +680,7 @@ function renderProducts() {
 
     if (def.showShopCta) {
       html += `
-          <div class="shop-cta">&#127903; Need a professional kit for shooting your photos and 360&deg; virtual tours? <a href="#">Visit our shop</a></div>`;
+          <div class="shop-cta">&#127903; Need a professional kit for shooting your photos and 360&deg; virtual tours? <a href="https://shop.nodalview.com/collections/kits" target="_blank">Visit our shop</a></div>`;
     }
 
     html += `
@@ -773,20 +744,21 @@ function updateSummary() {
   if (state.users > 1) total += (state.users - 1) * PRICES.extraUser;
 
   const items = ['All core features', 'Unlimited properties', 'Unlimited basic AI edits', '35 monthly AI credits'];
-  let anyProductOn = false;
 
   for (const [key, prod] of Object.entries(state.products)) {
     if (prod.on) {
-      anyProductOn = true;
       total += PRICES[key][prod.tier];
       items.push(...TIER_INCLUDES[key][prod.tier]);
     }
   }
 
+  const activeCount = Object.values(state.products).filter(p => p.on).length;
   const dot = document.getElementById('plan-dot');
   const name = document.getElementById('plan-name');
-  if (anyProductOn) { dot.className = 'plan-dot expert'; name.textContent = 'Expert'; }
-  else { dot.className = 'plan-dot'; name.textContent = 'Editor'; }
+  if (activeCount === 0) { dot.className = 'plan-dot'; name.textContent = 'Editor'; }
+  else if (activeCount === 1) { dot.className = 'plan-dot'; name.textContent = 'Discovery'; }
+  else if (activeCount === 2) { dot.className = 'plan-dot expert'; name.textContent = 'Professional'; }
+  else { dot.className = 'plan-dot expert'; name.textContent = 'Expert'; }
 
   let display = total;
   let full = null;
@@ -804,9 +776,88 @@ function updateSummary() {
     items.map(i => '<li><span class="check">&#10003;</span> ' + i + '</li>').join('');
 }
 
+/* ═══════ SAVE & SHARE ═══════ */
+function saveAndShare() {
+  const activeCount = Object.values(state.products).filter(p => p.on).length;
+  let planName = 'Editor';
+  if (activeCount === 1) planName = 'Discovery';
+  else if (activeCount === 2) planName = 'Professional';
+  else if (activeCount >= 3) planName = 'Expert';
+
+  let total = PRICES.platform;
+  if (state.users > 1) total += (state.users - 1) * PRICES.extraUser;
+  const lines = [];
+  lines.push('Nodalview UK Pricing — ' + planName + ' Plan');
+  lines.push('Model: ' + MODEL.charAt(0).toUpperCase() + MODEL.slice(1));
+  lines.push('Billing: ' + (state.billing === 'annual' ? 'Annual (10% off)' : 'Monthly'));
+  lines.push('Users: ' + state.users);
+  lines.push('');
+  lines.push('Editing Suite (included): £' + PRICES.platform + '/mo');
+
+  for (const [key, prod] of Object.entries(state.products)) {
+    if (prod.on) {
+      const tierInfo = TIER_INFO[key][prod.tier];
+      const price = PRICES[key][prod.tier];
+      total += price;
+      lines.push(PRODUCT_DEFS[key].title.replace(/&amp;/g,'&') + ': ' + tierInfo.name + ' — £' + price + '/mo');
+    }
+  }
+
+  lines.push('');
+  let display = total;
+  if (state.billing === 'annual') display = Math.round(total * (1 - ANNUAL_DISCOUNT));
+  lines.push('Total: £' + display + '/mo' + (state.billing === 'annual' ? ' (£' + total + ' before discount)' : ''));
+  lines.push('');
+
+  // Build shareable URL
+  const params = new URLSearchParams();
+  params.set('model', MODEL);
+  params.set('billing', state.billing);
+  params.set('users', state.users);
+  for (const [key, prod] of Object.entries(state.products)) {
+    if (prod.on) params.set(key, prod.tier);
+  }
+  const shareUrl = window.location.origin + window.location.pathname + '?' + params.toString();
+  lines.push('Configure: ' + shareUrl);
+
+  const text = lines.join('\n');
+  navigator.clipboard.writeText(text).then(() => {
+    const fb = document.getElementById('share-feedback');
+    fb.textContent = '✓ Pricing copied to clipboard!';
+    fb.style.color = '#059669';
+    fb.style.fontStyle = 'normal';
+    fb.style.fontWeight = '600';
+    setTimeout(() => { fb.textContent = ''; }, 3000);
+  });
+}
+
+/* ═══════ RESTORE FROM URL ═══════ */
+function restoreFromUrl() {
+  const p = new URLSearchParams(window.location.search);
+  if (p.get('billing') === 'annual') toggleBilling();
+  const u = parseInt(p.get('users'));
+  if (u > 1 && u <= 10) { for (let i = 1; i < u; i++) changeUsers(1); }
+  productKeys.forEach(key => {
+    const tier = p.get(key);
+    if (tier && ['starter','standard','pro'].includes(tier)) {
+      toggleProduct(key);
+      if (tier !== 'starter') {
+        state.products[key].tier = tier;
+        const card = document.getElementById('card-' + key);
+        card.querySelectorAll('.tier-option').forEach(o => {
+          o.classList.remove('selected');
+          if (o.querySelector('.tier-name').textContent === TIER_INFO[key][tier].name) o.classList.add('selected');
+        });
+      }
+      updateSummary();
+    }
+  });
+}
+
 /* ═══════ INIT ═══════ */
 renderProducts();
 updateSummary();
+restoreFromUrl();
 </script>
 </body>
 </html>
