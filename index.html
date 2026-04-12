@@ -290,6 +290,43 @@
       text-align: center; font-size: 14px; color: #68769f; margin-top: 16px;
     }
     .enterprise-cta a { font-weight: 700; }
+    .enterprise-card {
+      background: #1b2559;
+      border-radius: 20px;
+      padding: 32px;
+      margin-bottom: 20px;
+    }
+    .enterprise-card-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+    .enterprise-card-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .enterprise-card-desc {
+      font-size: 15px;
+      color: #a3aed0;
+      line-height: 1.5;
+    }
+    .enterprise-card-btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background: #3965ff;
+      color: #fff;
+      border-radius: 12px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background .2s;
+    }
+    .enterprise-card-btn:hover { background: #2b50d9; text-decoration: none; }
 
     .included-list { list-style: none; margin-bottom: 20px; }
     .included-list li {
@@ -430,7 +467,7 @@
     <div class="more-users-note">Need more users? <a href="mailto:info@nodalview.com">Speak to our team</a></div>
     <div class="summary-divider"></div>
     <div class="credits-section">
-      <div class="credits-header"><span>Need more?</span><a href="#">More about credits</a></div>
+      <div class="credits-header"><span>Need more?</span><a href="https://help.nodalview.com/en/articles/6379815-nodalview-credits-simplifying-your-purchases-and-enhancing-your-listings" target="_blank">More about credits</a></div>
       <div class="credits-row"><span class="cr-label">Photo</span><span class="cr-value">1 credit</span></div>
       <div class="credits-row"><span class="cr-label">Video</span><span class="cr-value">15 credits</span></div>
       <div class="credits-row"><span class="cr-label">Virtual visit</span><span class="cr-value">15 credits</span></div>
@@ -450,29 +487,29 @@
   <p class="section-sub">Get 20+ features out of the box.</p>
   <div class="features-grid">
     <div class="feature-category">Main features</div>
-    <div class="feature-item"><span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h8v9M12 3v9M16 3v18M12 8h9"/></svg></span><div class="feat-name">Floor Plans <span class="new-badge">PREMIUM</span></div><div class="feat-desc">Provide a unique way to visualise your properties by scanning and customising detailed floor plans.</div><a href="#" class="feat-link">Learn more &rarr;</a></div>
-    <div class="feature-item"><span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span><div class="feat-name">Media Editor</div><div class="feat-desc">Make quick adjustments and professional edits to your photos for flawless results.</div><a href="#" class="feat-link">Learn more &rarr;</a></div>
+    <div class="feature-item"><span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h8v9M12 3v9M16 3v18M12 8h9"/></svg></span><div class="feat-name">Floor Plans <span class="new-badge">PREMIUM</span></div><div class="feat-desc">Provide a unique way to visualise your properties by scanning and customising detailed floor plans.</div><a href="https://nodalview.com/floor-plan-app" target="_blank" class="feat-link">Learn more &rarr;</a></div>
+    <div class="feature-item"><span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span><div class="feat-name">Media Editor</div><div class="feat-desc">Make quick adjustments and professional edits to your photos for flawless results.</div><a href="https://nodalview.com/ai-photo-editor" target="_blank" class="feat-link">Learn more &rarr;</a></div>
     <div class="feature-category"></div>
-    <div class="feature-item"><span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg></span><div class="feat-name">Smart Links</div><div class="feat-desc">Track user engagement on your listings and capture leads with SmartLinks and built-in forms.</div><a href="#" class="feat-link">Learn more &rarr;</a></div>
-    <div class="feature-item"><span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></span><div class="feat-name">Live sessions</div><div class="feat-desc">Host live virtual property viewings and connect with potential buyers in real-time.</div><a href="#" class="feat-link">Learn more &rarr;</a></div>
+    <div class="feature-item"><span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg></span><div class="feat-name">Smart Links</div><div class="feat-desc">Track user engagement on your listings and capture leads with SmartLinks and built-in forms.</div><a href="https://nodalview.com/virtual-tour-analytics" target="_blank" class="feat-link">Learn more &rarr;</a></div>
+    <div class="feature-item"><span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></span><div class="feat-name">Live sessions</div><div class="feat-desc">Host live virtual property viewings and connect with potential buyers in real-time.</div><a href="https://nodalview.com/remote-viewings" target="_blank" class="feat-link">Learn more &rarr;</a></div>
     <div class="feature-category">AI-powered</div>
-    <div class="feature-item"><span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 16h6M9 12h6"/></svg></span><div class="feat-name">Home Staging</div><div class="feat-desc">Transform empty spaces into beautifully furnished rooms with ease.</div><a href="#" class="feat-link">Learn more &rarr;</a></div>
-    <div class="feature-item"><span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.5 4.5a2 2 0 001.2 1.2L19.5 10l-4.5 1.5a2 2 0 00-1.2 1.2L12 17.5l-1.5-4.5a2 2 0 00-1.2-1.2L4.5 10l4.5-1.5a2 2 0 001.2-1.2L12 3z"/><path d="M19 15l.5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5L17 17l1.5-.5z"/></svg></span><div class="feat-name">Magic Eraser</div><div class="feat-desc">Effortlessly remove unwanted objects from your pictures to achieve a cleaner, more polished look.</div><a href="#" class="feat-link">Learn more &rarr;</a></div>
+    <div class="feature-item"><span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 16h6M9 12h6"/></svg></span><div class="feat-name">Home Staging</div><div class="feat-desc">Transform empty spaces into beautifully furnished rooms with ease.</div><a href="https://nodalview.com/ai-real-estate-photo-editing" target="_blank" class="feat-link">Learn more &rarr;</a></div>
+    <div class="feature-item"><span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.5 4.5a2 2 0 001.2 1.2L19.5 10l-4.5 1.5a2 2 0 00-1.2 1.2L12 17.5l-1.5-4.5a2 2 0 00-1.2-1.2L4.5 10l4.5-1.5a2 2 0 001.2-1.2L12 3z"/><path d="M19 15l.5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5L17 17l1.5-.5z"/></svg></span><div class="feat-name">Magic Eraser</div><div class="feat-desc">Effortlessly remove unwanted objects from your pictures to achieve a cleaner, more polished look.</div><a href="https://nodalview.com/ai-real-estate-photo-editing" target="_blank" class="feat-link">Learn more &rarr;</a></div>
     <div class="feature-category"></div>
-    <div class="feature-item"><span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15h5l2-6h6l2 6h5"/><path d="M6 15a6 6 0 0112 0"/><circle cx="12" cy="5" r="2"/></svg></span><div class="feat-name">Sky Replacement</div><div class="feat-desc">Don&rsquo;t wait for the perfect weather; enhance your property shots with a beautiful, sunny sky anytime.</div><a href="#" class="feat-link">Learn more &rarr;</a></div>
-    <div class="feature-item"><span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2h7.6l-6 4.8 2.4 7.2L12 16.4l-6.4 4.8 2.4-7.2-6-4.8h7.6z"/></svg></span><div class="feat-name">Magic Enhance</div><div class="feat-desc">Transform average photos into stunning visuals with advanced enhancement technology.</div><a href="#" class="feat-link">Learn more &rarr;</a></div>
+    <div class="feature-item"><span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15h5l2-6h6l2 6h5"/><path d="M6 15a6 6 0 0112 0"/><circle cx="12" cy="5" r="2"/></svg></span><div class="feat-name">Sky Replacement</div><div class="feat-desc">Don&rsquo;t wait for the perfect weather; enhance your property shots with a beautiful, sunny sky anytime.</div><a href="https://nodalview.com/ai-real-estate-photo-editing" target="_blank" class="feat-link">Learn more &rarr;</a></div>
+    <div class="feature-item"><span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2h7.6l-6 4.8 2.4 7.2L12 16.4l-6.4 4.8 2.4-7.2-6-4.8h7.6z"/></svg></span><div class="feat-name">Magic Enhance</div><div class="feat-desc">Transform average photos into stunning visuals with advanced enhancement technology.</div><a href="https://nodalview.com/ai-real-estate-photo-editing" target="_blank" class="feat-link">Learn more &rarr;</a></div>
     <div class="feature-category">Collaboration</div>
     <div class="feature-item"><span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></span><div class="feat-name">Teams</div><div class="feat-desc">Collaborate seamlessly with your team on shared assets.</div></div>
     <div class="feature-item"><span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></span><div class="feat-name">Branding</div><div class="feat-desc">Enhance your brand identity with custom logos, watermarks, and personalised colours for all your assets.</div></div>
     <div class="feature-category">Insights</div>
-    <div class="feature-item"><span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></span><div class="feat-name">Statistics</div><div class="feat-desc">Gain powerful insights by tracking listing engagement and understanding diffusion trends.</div><a href="#" class="feat-link">Learn more &rarr;</a></div>
-    <div class="feature-item"><span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9M3 15h18"/></svg></span><div class="feat-name">Traffic sources</div><div class="feat-desc">Identify your most effective communication channels.</div><a href="#" class="feat-link">Learn more &rarr;</a></div>
+    <div class="feature-item"><span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></span><div class="feat-name">Statistics</div><div class="feat-desc">Gain powerful insights by tracking listing engagement and understanding diffusion trends.</div><a href="https://nodalview.com/virtual-tour-analytics" target="_blank" class="feat-link">Learn more &rarr;</a></div>
+    <div class="feature-item"><span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9M3 15h18"/></svg></span><div class="feat-name">Traffic sources</div><div class="feat-desc">Identify your most effective communication channels.</div><a href="https://nodalview.com/virtual-tour-analytics" target="_blank" class="feat-link">Learn more &rarr;</a></div>
     <div class="feature-category">Support</div>
     <div class="feature-item"><span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></span><div class="feat-name">Online chat</div><div class="feat-desc">Connect with customer service quickly and resolve issues in real-time.</div></div>
-    <div class="feature-item"><span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><div class="feat-name">Help centre</div><div class="feat-desc">Access guides and resources to help you navigate our platform effortlessly.</div><a href="#" class="feat-link">Learn more &rarr;</a></div>
+    <div class="feature-item"><span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><div class="feat-name">Help centre</div><div class="feat-desc">Access guides and resources to help you navigate our platform effortlessly.</div><a href="https://help.nodalview.com/en/" target="_blank" class="feat-link">Learn more &rarr;</a></div>
     <div class="feature-category">Shop</div>
-    <div class="feature-item"><span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><div class="feat-name">Credits</div><div class="feat-desc">Unlock more possibilities with credits, allowing you to exceed standard limits and access premium features.</div><a href="#" class="feat-link">Learn more &rarr;</a></div>
-    <div class="feature-item"><span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg></span><div class="feat-name">Kits</div><div class="feat-desc">Get everything you need to capture stunning property visuals with our professional kits.</div><a href="#" class="feat-link">Learn more &rarr;</a></div>
+    <div class="feature-item"><span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><div class="feat-name">Credits</div><div class="feat-desc">Unlock more possibilities with credits, allowing you to exceed standard limits and access premium features.</div><a href="https://help.nodalview.com/en/articles/6379815-nodalview-credits-simplifying-your-purchases-and-enhancing-your-listings" target="_blank" class="feat-link">Learn more &rarr;</a></div>
+    <div class="feature-item"><span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg></span><div class="feat-name">Kits</div><div class="feat-desc">Get everything you need to capture stunning property visuals with our professional kits.</div><a href="https://shop.nodalview.com/collections/kits" target="_blank" class="feat-link">Learn more &rarr;</a></div>
   </div>
 </div>
 
@@ -562,31 +599,31 @@ const PRODUCT_DEFS = {
   core: {
     icon: ICONS.core, iconClass: 'core',
     title: 'Core: Photos &amp; Virtual Tours',
-    desc: 'Elevate your property marketing with professional photos and immersive virtual tours bundled together. <a href="#">Learn more</a>',
+    desc: 'Elevate your property marketing with professional photos and immersive virtual tours bundled together. Learn more about <a href="https://nodalview.com/real-estate-photography-hdr" target="_blank">Photos</a> or <a href="https://nodalview.com/virtual-tour-software" target="_blank">Virtual Tours</a>',
     showShopCta: true
   },
   photos: {
     icon: ICONS.photos, iconClass: 'photos',
     title: 'Photos',
-    desc: 'Elevate your property photos to professional standards with our Smart Fusion technology. <a href="#">Learn more</a>',
+    desc: 'Elevate your property photos to professional standards with our Smart Fusion technology. <a href="https://nodalview.com/real-estate-photography-hdr" target="_blank">Learn more</a>',
     showShopCta: true
   },
   tours: {
     icon: ICONS.tours, iconClass: 'tours',
     title: 'Virtual Tours',
-    desc: 'Offer immersive property experiences with interactive virtual tours. <a href="#">Learn more</a>',
+    desc: 'Offer immersive property experiences with interactive virtual tours. <a href="https://nodalview.com/virtual-tour-software" target="_blank">Learn more</a>',
     showShopCta: false
   },
   videos: {
     icon: ICONS.videos, iconClass: 'videos',
     title: 'Videos',
-    desc: 'Produce exceptional real estate videos effortlessly and highlight your properties like never before. <a href="#">Learn more</a>',
+    desc: 'Produce exceptional real estate videos effortlessly and highlight your properties like never before. <a href="https://nodalview.com/real-estate-video-app" target="_blank">Learn more</a>',
     showShopCta: false
   },
   floorplans: {
     icon: ICONS.floorplans, iconClass: 'floorplans',
     title: 'Floor Plans',
-    desc: 'Enhance your listings with accurate, professional floor plans to help potential buyers visualise the layout of your properties. <a href="#">Learn more</a>',
+    desc: 'Enhance your listings with accurate, professional floor plans to help potential buyers visualise the layout of your properties. <a href="https://nodalview.com/floor-plan-app" target="_blank">Learn more</a>',
     showShopCta: false
   }
 };
@@ -623,7 +660,7 @@ function renderProducts() {
         </div>
       </div>
       <div class="product-body">
-        <p class="product-description">Edit photos, remove unwanted objects, add new furniture, or enhance skies &mdash; all with the power of AI Smart Fusion technology. <a href="#">Learn more</a></p>
+        <p class="product-description">Edit photos, remove unwanted objects, add new furniture, or enhance skies &mdash; all with the power of AI Smart Fusion technology. <a href="https://nodalview.com/ai-photo-editor" target="_blank">Learn more</a></p>
       </div>
     </div>`;
 
@@ -673,6 +710,17 @@ function renderProducts() {
       </div>
     </div>`;
   });
+
+  html += `
+    <div class="enterprise-card">
+      <div class="enterprise-card-content">
+        <div>
+          <div class="enterprise-card-title">Enterprise</div>
+          <p class="enterprise-card-desc">Need more volume, custom integrations, or a tailored solution for your agency?</p>
+        </div>
+        <a href="mailto:info@nodalview.com" class="enterprise-card-btn">Speak to our team &rarr;</a>
+      </div>
+    </div>`;
 
   col.innerHTML = html;
 }
