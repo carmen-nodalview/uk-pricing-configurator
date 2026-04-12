@@ -475,7 +475,6 @@
       <div class="credits-row"><span class="cr-label">Home Staging</span><span class="cr-value">3 credits</span></div>
     </div>
     <button class="cta-button" onclick="saveAndShare()">Save and share this pricing</button>
-    <div class="help-text" id="share-feedback" style="min-height:20px;"></div>
     <div class="enterprise-cta">Looking for a larger plan? <a href="mailto:info@nodalview.com">Speak to our team</a></div>
   </div>
 </div>
@@ -817,21 +816,22 @@ function saveAndShare() {
   else if (activeCount >= 3) planName = 'Expert';
 
   let total = PRICES.platform;
-  if (state.users > 1) total += (state.users - 1) * PRICES.extraUser;
-  const lines = [];
   const billingLabels = { 'monthly': 'Monthly', 'annual-monthly': 'Annual — billed monthly (1 month free)', 'annual-upfront': 'Annual — paid upfront (2 months free)' };
-  lines.push('Nodalview UK Pricing — ' + planName + ' Plan');
-  lines.push('Model: ' + MODEL.charAt(0).toUpperCase() + MODEL.slice(1));
-  lines.push('Billing: ' + billingLabels[state.billing]);
+  const lines = [];
+  lines.push('Hi,');
   lines.push('');
-  lines.push('Editing Suite (included): £' + PRICES.platform + '/mo');
+  lines.push('I\'ve put together the following configuration and would like to discuss next steps.');
+  lines.push('');
+  lines.push(planName + ' Plan — ' + billingLabels[state.billing]);
+  lines.push('');
+  lines.push('— Editing Suite (included): £' + PRICES.platform + '/mo');
 
   for (const [key, prod] of Object.entries(state.products)) {
     if (prod.on) {
       const tierInfo = TIER_INFO[key][prod.tier];
       const price = PRICES[key][prod.tier];
       total += price;
-      lines.push(PRODUCT_DEFS[key].title.replace(/&amp;/g,'&') + ': ' + tierInfo.name + ' — £' + price + '/mo');
+      lines.push('— ' + PRODUCT_DEFS[key].title.replace(/&amp;/g,'&') + ': ' + tierInfo.name + ' — £' + price + '/mo');
     }
   }
 
@@ -840,7 +840,6 @@ function saveAndShare() {
   if (state.billing === 'annual-monthly') display = Math.round(total * 11 / 12);
   else if (state.billing === 'annual-upfront') display = Math.round(total * 10 / 12);
   lines.push('Total: £' + display + '/mo' + (state.billing !== 'monthly' ? ' (£' + total + ' before discount)' : ''));
-  lines.push('');
 
   // Build shareable URL
   const params = new URLSearchParams();
@@ -850,17 +849,16 @@ function saveAndShare() {
     if (prod.on) params.set(key, prod.tier);
   }
   const shareUrl = window.location.origin + window.location.pathname + '?' + params.toString();
-  lines.push('Configure: ' + shareUrl);
+  lines.push('');
+  lines.push('Full configuration: ' + shareUrl);
+  lines.push('');
+  lines.push('Could you let me know the next steps to get started?');
+  lines.push('');
+  lines.push('Thank you');
 
-  const text = lines.join('\n');
-  navigator.clipboard.writeText(text).then(() => {
-    const fb = document.getElementById('share-feedback');
-    fb.textContent = '✓ Pricing copied to clipboard!';
-    fb.style.color = '#059669';
-    fb.style.fontStyle = 'normal';
-    fb.style.fontWeight = '600';
-    setTimeout(() => { fb.textContent = ''; }, 3000);
-  });
+  const subject = 'Nodalview UK Pricing — ' + planName + ' Plan (£' + display + '/mo)';
+  const body = lines.join('\n');
+  window.location.href = 'mailto:info@nodalview.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
 }
 
 /* ═══════ RESTORE FROM URL ═══════ */
