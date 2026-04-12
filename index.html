@@ -45,45 +45,47 @@
       gap: 16px;
     }
 
-    /* ── Billing Toggle ── */
-    .billing-toggle {
+    /* ── Billing Selector ── */
+    .billing-selector {
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-size: 15px;
+      gap: 0;
+      background: #f0f2f8;
+      border-radius: 12px;
+      padding: 4px;
+    }
+    .billing-opt {
+      padding: 8px 16px;
+      border: none;
+      background: transparent;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 14px;
       font-weight: 600;
-    }
-    .billing-toggle span.lbl { color: #a3aed0; cursor: pointer; user-select: none; transition: color .2s; }
-    .billing-toggle span.lbl.active { color: #1b2559; }
-    .toggle-track {
-      width: 48px; height: 26px;
-      background: #3965ff;
-      border-radius: 13px;
-      position: relative;
+      color: #68769f;
+      border-radius: 10px;
       cursor: pointer;
-      transition: background .2s;
-      flex-shrink: 0;
+      transition: all .2s;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    .toggle-track .toggle-thumb {
-      width: 22px; height: 22px;
-      background: #fff;
-      border-radius: 50%;
-      position: absolute;
-      top: 2px; left: 2px;
-      transition: transform .2s;
-      box-shadow: 0 1px 4px rgba(0,0,0,.15);
+    .billing-opt:hover { color: #1b2559; }
+    .billing-opt.active {
+      background: #3965ff;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(57,101,255,.25);
     }
-    .toggle-track.annual .toggle-thumb { transform: translateX(22px); }
-    .badge-save {
+    .billing-opt.active .billing-badge { background: #fff; color: #3965ff; }
+    .billing-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
       background: #1b2559;
       color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 6px;
       text-transform: uppercase;
-      letter-spacing: .4px;
-      border: 1.5px solid #1b2559;
+      letter-spacing: .3px;
     }
 
     /* ── Main Layout ── */
@@ -280,21 +282,14 @@
     }
     .summary-divider { height: 1px; background: #e2e8f0; margin: 20px 0; }
     .summary-section-title { font-size: 16px; font-weight: 700; margin-bottom: 16px; color: #1b2559; }
-    .users-selector {
-      display: flex; align-items: center; justify-content: center; margin-bottom: 20px;
-      border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 8px;
+    .more-users-note {
+      font-size: 13px; color: #68769f; margin-bottom: 16px;
     }
-    .users-counter { display: flex; align-items: center; gap: 0; width: 100%; }
-    .users-counter button {
-      width: 36px; height: 36px; border-radius: 8px;
-      border: 1.5px solid #e2e8f0; background: #fff;
-      font-size: 18px; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      color: #a3aed0; font-weight: 600;
+    .more-users-note a { font-weight: 600; }
+    .enterprise-cta {
+      text-align: center; font-size: 14px; color: #68769f; margin-top: 16px;
     }
-    .users-counter button:hover { border-color: #3965ff; color: #3965ff; }
-    .users-counter button:disabled { opacity: .3; cursor: not-allowed; }
-    .users-count { font-size: 15px; font-weight: 700; flex: 1; text-align: center; color: #1b2559; }
+    .enterprise-cta a { font-weight: 700; }
 
     .included-list { list-style: none; margin-bottom: 20px; }
     .included-list li {
@@ -402,13 +397,10 @@
 <div class="config-header">
   <div class="header-row">
     <h1>Personalise your plan</h1>
-    <div class="billing-toggle">
-      <span class="lbl active" id="label-m">Billed monthly</span>
-      <div class="toggle-track" id="billing-toggle" onclick="toggleBilling()">
-        <div class="toggle-thumb"></div>
-      </div>
-      <span class="lbl" id="label-a">Billed annually</span>
-      <span class="badge-save">10% OFF</span>
+    <div class="billing-selector" id="billing-selector">
+      <button class="billing-opt active" data-billing="monthly" onclick="setBilling('monthly')">Monthly</button>
+      <button class="billing-opt" data-billing="annual-monthly" onclick="setBilling('annual-monthly')">Annual <span class="billing-badge">1 MONTH FREE</span></button>
+      <button class="billing-opt" data-billing="annual-upfront" onclick="setBilling('annual-upfront')">Annual upfront <span class="billing-badge">2 MONTHS FREE</span></button>
     </div>
   </div>
 </div>
@@ -434,25 +426,20 @@
     </div>
     <div class="summary-divider"></div>
     <div class="summary-section-title">Included</div>
-    <div class="users-selector">
-      <div class="users-counter">
-        <button id="btn-minus" onclick="changeUsers(-1)" disabled>&minus;</button>
-        <span class="users-count" id="users-display">1 User</span>
-        <button id="btn-plus" onclick="changeUsers(1)">+</button>
-      </div>
-    </div>
     <ul class="included-list" id="included-list"></ul>
+    <div class="more-users-note">Need more users? <a href="mailto:info@nodalview.com">Speak to our team</a></div>
     <div class="summary-divider"></div>
     <div class="credits-section">
       <div class="credits-header"><span>Need more?</span><a href="#">More about credits</a></div>
       <div class="credits-row"><span class="cr-label">Photo</span><span class="cr-value">1 credit</span></div>
-      <div class="credits-row"><span class="cr-label">Video</span><span class="cr-value">35 credits</span></div>
+      <div class="credits-row"><span class="cr-label">Video</span><span class="cr-value">15 credits</span></div>
       <div class="credits-row"><span class="cr-label">Virtual visit</span><span class="cr-value">15 credits</span></div>
-      <div class="credits-row"><span class="cr-label">Floor plan</span><span class="cr-value">25 credits</span></div>
-      <div class="credits-row"><span class="cr-label">Home Staging</span><span class="cr-value">5 credits</span></div>
+      <div class="credits-row"><span class="cr-label">Floor plan</span><span class="cr-value">15 credits</span></div>
+      <div class="credits-row"><span class="cr-label">Home Staging</span><span class="cr-value">3 credits</span></div>
     </div>
     <button class="cta-button" onclick="saveAndShare()">Save and share this pricing</button>
     <div class="help-text" id="share-feedback" style="min-height:20px;"></div>
+    <div class="enterprise-cta">Looking for a larger plan? <a href="mailto:info@nodalview.com">Speak to our team</a></div>
   </div>
 </div>
 
@@ -506,14 +493,12 @@
    ════════════════════════════════════════ */
 const PRICES = {
   platform: 49,
-  extraUser: 18,
   core:       { starter: 60, standard: 108, pro: 192 },
   photos:     { starter: 30, standard: 54, pro: 96 },
   tours:      { starter: 30, standard: 54, pro: 96 },
   videos:     { starter: 30, standard: 54, pro: 96 },
-  floorplans: { starter: 30, standard: 54, pro: 96 }
+  floorplans: { starter: 60, standard: 108, pro: 192 }
 };
-const ANNUAL_DISCOUNT = 0.10;
 
 const TIER_INFO = {
   core: {
@@ -612,7 +597,7 @@ const PRODUCT_DEFS = {
 const urlParams = new URLSearchParams(window.location.search);
 const MODEL = urlParams.get('model') === 'modular' ? 'modular' : 'target';
 
-const state = { billing: 'monthly', users: 1, products: {} };
+const state = { billing: 'monthly', products: {} };
 const productKeys = MODEL === 'target'
   ? ['core', 'videos', 'floorplans']
   : ['photos', 'tours', 'videos', 'floorplans'];
@@ -695,11 +680,11 @@ function renderProducts() {
 /* ════════════════════════════════════════
    INTERACTION FUNCTIONS
    ════════════════════════════════════════ */
-function toggleBilling() {
-  state.billing = state.billing === 'monthly' ? 'annual' : 'monthly';
-  document.getElementById('billing-toggle').classList.toggle('annual', state.billing === 'annual');
-  document.getElementById('label-m').classList.toggle('active', state.billing === 'monthly');
-  document.getElementById('label-a').classList.toggle('active', state.billing === 'annual');
+function setBilling(mode) {
+  state.billing = mode;
+  document.querySelectorAll('.billing-opt').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.billing === mode);
+  });
   updateTierPrices();
   updateSummary();
 }
@@ -723,25 +708,18 @@ function selectTier(product, tier, el) {
   updateSummary();
 }
 
-function changeUsers(d) {
-  state.users = Math.max(1, Math.min(10, state.users + d));
-  document.getElementById('users-display').textContent = state.users + (state.users === 1 ? ' User' : ' Users');
-  document.getElementById('btn-minus').disabled = state.users <= 1;
-  document.getElementById('btn-plus').disabled = state.users >= 10;
-  updateSummary();
-}
-
 function updateTierPrices() {
   document.querySelectorAll('.tier-price').forEach(el => {
     const base = parseInt(el.dataset.base);
-    const display = state.billing === 'annual' ? Math.round(base * (1 - ANNUAL_DISCOUNT)) : base;
+    let display = base;
+    if (state.billing === 'annual-monthly') display = Math.round(base * 11 / 12);
+    else if (state.billing === 'annual-upfront') display = Math.round(base * 10 / 12);
     el.innerHTML = '+ &pound;' + display + '/mo';
   });
 }
 
 function updateSummary() {
   let total = PRICES.platform;
-  if (state.users > 1) total += (state.users - 1) * PRICES.extraUser;
 
   const items = ['All core features', 'Unlimited properties', 'Unlimited basic AI edits', '35 monthly AI credits'];
 
@@ -760,10 +738,16 @@ function updateSummary() {
   else if (activeCount === 2) { dot.className = 'plan-dot expert'; name.textContent = 'Professional'; }
   else { dot.className = 'plan-dot expert'; name.textContent = 'Expert'; }
 
+  const usersIncluded = Math.max(1, Math.floor(total / 50));
+  items.unshift(usersIncluded + (usersIncluded === 1 ? ' User included' : ' Users included'));
+
   let display = total;
   let full = null;
-  if (state.billing === 'annual') {
-    display = Math.round(total * (1 - ANNUAL_DISCOUNT));
+  if (state.billing === 'annual-monthly') {
+    display = Math.round(total * 11 / 12);
+    full = total;
+  } else if (state.billing === 'annual-upfront') {
+    display = Math.round(total * 10 / 12);
     full = total;
   }
 
@@ -787,10 +771,10 @@ function saveAndShare() {
   let total = PRICES.platform;
   if (state.users > 1) total += (state.users - 1) * PRICES.extraUser;
   const lines = [];
+  const billingLabels = { 'monthly': 'Monthly', 'annual-monthly': 'Annual — billed monthly (1 month free)', 'annual-upfront': 'Annual — paid upfront (2 months free)' };
   lines.push('Nodalview UK Pricing — ' + planName + ' Plan');
   lines.push('Model: ' + MODEL.charAt(0).toUpperCase() + MODEL.slice(1));
-  lines.push('Billing: ' + (state.billing === 'annual' ? 'Annual (10% off)' : 'Monthly'));
-  lines.push('Users: ' + state.users);
+  lines.push('Billing: ' + billingLabels[state.billing]);
   lines.push('');
   lines.push('Editing Suite (included): £' + PRICES.platform + '/mo');
 
@@ -805,15 +789,15 @@ function saveAndShare() {
 
   lines.push('');
   let display = total;
-  if (state.billing === 'annual') display = Math.round(total * (1 - ANNUAL_DISCOUNT));
-  lines.push('Total: £' + display + '/mo' + (state.billing === 'annual' ? ' (£' + total + ' before discount)' : ''));
+  if (state.billing === 'annual-monthly') display = Math.round(total * 11 / 12);
+  else if (state.billing === 'annual-upfront') display = Math.round(total * 10 / 12);
+  lines.push('Total: £' + display + '/mo' + (state.billing !== 'monthly' ? ' (£' + total + ' before discount)' : ''));
   lines.push('');
 
   // Build shareable URL
   const params = new URLSearchParams();
   params.set('model', MODEL);
   params.set('billing', state.billing);
-  params.set('users', state.users);
   for (const [key, prod] of Object.entries(state.products)) {
     if (prod.on) params.set(key, prod.tier);
   }
@@ -834,9 +818,8 @@ function saveAndShare() {
 /* ═══════ RESTORE FROM URL ═══════ */
 function restoreFromUrl() {
   const p = new URLSearchParams(window.location.search);
-  if (p.get('billing') === 'annual') toggleBilling();
-  const u = parseInt(p.get('users'));
-  if (u > 1 && u <= 10) { for (let i = 1; i < u; i++) changeUsers(1); }
+  const billing = p.get('billing');
+  if (['annual-monthly','annual-upfront'].includes(billing)) setBilling(billing);
   productKeys.forEach(key => {
     const tier = p.get(key);
     if (tier && ['starter','standard','pro'].includes(tier)) {
