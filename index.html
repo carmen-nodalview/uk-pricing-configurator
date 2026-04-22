@@ -631,7 +631,7 @@ const PRODUCT_DEFS = {
    MODEL DETECTION & STATE
    ════════════════════════════════════════ */
 const urlParams = new URLSearchParams(window.location.search);
-const MODEL = urlParams.get('model') === 'modular' ? 'modular' : 'target';
+const MODEL = urlParams.get('model') === 'target' ? 'target' : 'modular';
 
 const state = { billing: 'monthly', products: {} };
 const productKeys = MODEL === 'target'
@@ -768,14 +768,24 @@ function updateTierPrices() {
 function updateSummary() {
   let total = PRICES.platform;
 
-  const items = ['All core features', 'Unlimited properties', 'Unlimited basic AI edits', '35 monthly AI credits'];
+  const tierCredits = { starter: 10, standard: 20, pro: 30 };
+  const noCreditsProducts = ['floorplans'];
+  let aiCredits = 45;
+
+  const items = ['All core features', 'Unlimited properties', 'Unlimited basic AI edits'];
 
   for (const [key, prod] of Object.entries(state.products)) {
     if (prod.on) {
       total += PRICES[key][prod.tier];
       items.push(...TIER_INCLUDES[key][prod.tier]);
+      if (!noCreditsProducts.includes(key)) {
+        // core bundle counts as photos + tours
+        aiCredits += key === 'core' ? tierCredits[prod.tier] * 2 : tierCredits[prod.tier];
+      }
     }
   }
+
+  items.push(aiCredits + ' monthly AI credits');
 
   const activeCount = Object.values(state.products).filter(p => p.on).length;
   const dot = document.getElementById('plan-dot');
